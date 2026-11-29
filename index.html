@@ -1,53 +1,50 @@
+HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kinetix Movement| Youth Athlete Recovery</title>
-  <!-- Tailwind CSS for clean, modern styling without writing complex CSS -->
+  <title>Kinetix Movement | Youth Athlete Recovery</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-900 text-white font-sans min-h-screen">
 
   <!-- Header -->
   <header class="bg-slate-800 border-b border-slate-700 p-6 text-center">
-    <h1 class="text-3xl font-extrabold tracking-tight text-emerald-400">KINETIX</h1>
+    <h1 class="text-3xl font-extrabold tracking-tight text-emerald-400">KINETIX MOVEMENT</h1>
     <p class="text-slate-400 text-sm mt-1">Smart Prep & Recovery for Youth Athletes</p>
   </header>
 
   <!-- Navigation Tabs -->
-  <nav class="flex justify-center gap-2 p-4 bg-slate-800/50 sticky top-0">
-    <button onclick="showTab('prep')" id="btn-prep" class="px-4 py-2 rounded-lg font-semibold bg-emerald-500 text-slate-900">Daily Prep</button>
-    <button onclick="showTab('library')" id="btn-library" class="px-4 py-2 rounded-lg font-semibold bg-slate-700 text-slate-300">Recovery Library</button>
-    <button onclick="showTab('qna')" id="btn-qna" class="px-4 py-2 rounded-lg font-semibold bg-slate-700 text-slate-300">Pro Q&As</button>
+  <nav class="flex justify-center gap-2 p-4 bg-slate-800/80 backdrop-blur sticky top-0 z-10 border-b border-slate-700/50">
+    <button onclick="showTab('prep')" id="btn-prep" class="px-4 py-2 rounded-lg font-semibold bg-emerald-500 text-slate-900 transition">Daily Prep</button>
+    <button onclick="showTab('library')" id="btn-library" class="px-4 py-2 rounded-lg font-semibold bg-slate-700 text-slate-300 hover:bg-slate-600 transition">Recovery Library</button>
+    <button onclick="showTab('qna')" id="btn-qna" class="px-4 py-2 rounded-lg font-semibold bg-slate-700 text-slate-300 hover:bg-slate-600 transition">Pro Q&As</button>
   </nav>
 
   <!-- Main Content Area -->
   <main class="max-w-2xl mx-auto p-6">
 
     <!-- TAB 1: DAILY PREP -->
-    <section id="tab-prep" class="space-y-4">
-      <h2 class="text-xl font-bold text-emerald-400">Daily Athlete Checklist</h2>
-      <p class="text-slate-400 text-sm">Check off your habits to stay game-ready and injury-free.</p>
-      
-      <div class="space-y-3 bg-slate-800 p-5 rounded-xl border border-slate-700">
-        <label class="flex items-center space-x-3 cursor-pointer">
-          <input type="checkbox" class="w-5 h-5 accent-emerald-500">
-          <span>10-minute dynamic warm-up before practice</span>
-        </label>
-        <label class="flex items-center space-x-3 cursor-pointer">
-          <input type="checkbox" class="w-5 h-5 accent-emerald-500">
-          <span>Drank at least 2L of water today</span>
-        </label>
-        <label class="flex items-center space-x-3 cursor-pointer">
-          <input type="checkbox" class="w-5 h-5 accent-emerald-500">
-          <span>Post-game static stretching & cooldown</span>
-        </label>
-        <label class="flex items-center space-x-3 cursor-pointer">
-          <input type="checkbox" class="w-5 h-5 accent-emerald-500">
-          <span>8+ hours of sleep scheduled tonight</span>
-        </label>
+    <section id="tab-prep" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-emerald-400">Daily Athlete Checklist</h2>
+          <p class="text-slate-400 text-sm">Filter by your sport and check off your prep & recovery habits.</p>
+        </div>
+
+        <!-- Sport Filter Dropdown -->
+        <select id="sport-filter" onchange="filterChecklist()" class="bg-slate-800 border border-slate-600 text-white text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-emerald-400">
+          <option value="All">All Sports</option>
+          <option value="Basketball">Basketball</option>
+          <option value="Volleyball">Volleyball</option>
+          <option value="Soccer">Soccer</option>
+          <option value="Hockey">Hockey</option>
+        </select>
       </div>
+
+      <!-- Checklist Container (Populated automatically from your data) -->
+      <div id="checklist-container" class="space-y-3"></div>
     </section>
 
     <!-- TAB 2: RECOVERY LIBRARY -->
@@ -79,27 +76,135 @@
 
   </main>
 
-  <!-- Simple JavaScript to switch between tabs -->
   <script>
+    // Your Daily Prep data from Google Sheets
+    const dailyPrepTasks = [
+      {
+        task: "Pulse Raiser",
+        sport: "All Sports",
+        category: "Pre-practice or Pre-game",
+        duration: "5 min",
+        instructions: "Light jog, skipping, high knees. These exercises help raise body temperature before stretching."
+      },
+      {
+        task: "Leg swings",
+        sport: "All Sports",
+        category: "Pre-practice or Pre-game",
+        duration: "2-3 minutes",
+        instructions: "10 front to back swings and 10 side to side swings. This dynamic exercise helps increase muscle power, speed, and coordination during a practice or game."
+      },
+      {
+        task: "Ankle and Landing Prep",
+        sport: "Basketball, Volleyball",
+        category: "Pre-practice or Pre-game",
+        duration: "4-5 minutes",
+        instructions: "2 sets of 10 single leg hops, ensuring proper landing stance is executed."
+      },
+      {
+        task: "Hip and Groin Openers",
+        sport: "Soccer, Hockey",
+        category: "Pre-practice or Pre-game",
+        duration: "4-5 minutes",
+        instructions: "10 walking lunges with a torso twist and 2 sets of 10 opening and closing the gates."
+      },
+      {
+        task: "Shoulder Band Activation",
+        sport: "Volleyball, Hockey",
+        category: "Pre-practice or Pre-game",
+        duration: "4-5 minutes",
+        instructions: "15 external rotations and 15 band pull aparts (if possible), in order to strengthen and prepare the rotator cuff muscles."
+      },
+      {
+        task: "Hydration",
+        sport: "All Sports",
+        category: "Hydration & Fuel",
+        duration: "1 minute",
+        instructions: "Drink approximately one 500 mL water before the game or practice to prevent dehydration and muscle cramps."
+      },
+      {
+        task: "Post-Game Snack",
+        sport: "All Sports",
+        category: "Hydration & Fuel",
+        duration: "5 minutes",
+        instructions: "Eat foods with proteins and carbohydrates after a game or practice in order to restore energy."
+      },
+      {
+        task: "Cooldown",
+        sport: "All Sports",
+        category: "Post-practice or post-game",
+        duration: "5 minutes",
+        instructions: "Take a short walk and focus on deep breaths to lower heart rate."
+      },
+      {
+        task: "Static Stretch",
+        sport: "All Sports",
+        category: "Post-practice or post-game",
+        duration: "5-6 minutes",
+        instructions: "Hold 3 tight muscle groups (ex. quads, hamstrings, calves) for 30-45 seconds each."
+      },
+      {
+        task: "Sleep",
+        sport: "All Sports",
+        category: "Sleep and Recovery",
+        duration: "Overnight",
+        instructions: "Aim for the optimal 8 hours of sleep to ensure proper rest and muscle tissue repair during the night."
+      }
+    ];
+
+    // Render checklist items based on selected sport
+    function filterChecklist() {
+      const selectedSport = document.getElementById('sport-filter').value;
+      const container = document.getElementById('checklist-container');
+      container.innerHTML = '';
+
+      const filteredTasks = dailyPrepTasks.filter(item => {
+        if (selectedSport === 'All') return true;
+        return item.sport.includes('All Sports') || item.sport.includes(selectedSport);
+      });
+
+      filteredTasks.forEach((item) => {
+        const card = document.createElement('label');
+        card.className = 'block bg-slate-800 p-4 rounded-xl border border-slate-700 hover:border-slate-600 cursor-pointer transition';
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <input type="checkbox" class="mt-1 w-5 h-5 accent-emerald-500 rounded shrink-0">
+            <div class="flex-1 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-white text-base">${item.task}</span>
+                <span class="text-xs font-semibold bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full">${item.duration}</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                <span class="bg-slate-700 text-slate-300 px-2 py-0.5 rounded">${item.category}</span>
+                <span class="bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded">${item.sport}</span>
+              </div>
+              <p class="text-slate-300 text-sm leading-relaxed pt-1">${item.instructions}</p>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Tab switching logic
     function showTab(tabName) {
-      // Hide all tabs
       document.getElementById('tab-prep').classList.add('hidden');
       document.getElementById('tab-library').classList.add('hidden');
       document.getElementById('tab-qna').classList.add('hidden');
 
-      // Reset all button colors
       ['prep', 'library', 'qna'].forEach(t => {
         const btn = document.getElementById('btn-' + t);
         btn.classList.remove('bg-emerald-500', 'text-slate-900');
         btn.classList.add('bg-slate-700', 'text-slate-300');
       });
 
-      // Show the selected tab & highlight its button
       document.getElementById('tab-' + tabName).classList.remove('hidden');
       const activeBtn = document.getElementById('btn-' + tabName);
       activeBtn.classList.remove('bg-slate-700', 'text-slate-300');
       activeBtn.classList.add('bg-emerald-500', 'text-slate-900');
     }
+
+    // Load checklist on page start
+    filterChecklist();
   </script>
 
 </body>
