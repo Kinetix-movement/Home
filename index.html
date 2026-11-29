@@ -1,4 +1,3 @@
-HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,22 +10,24 @@ HTML
 
   <!-- Header -->
   <header class="bg-slate-800 border-b border-slate-700 p-6 text-center">
-    <h1 class="text-3xl font-extrabold tracking-tight text-emerald-400">KINETIX MOVEMENT</h1>
+    <a href="#" onclick="showTab('daily-prep'); return false;" class="inline-block">
+      <h1 class="text-3xl font-extrabold tracking-tight text-emerald-400">KINETIX MOVEMENT</h1>
+    </a>
     <p class="text-slate-400 text-sm mt-1">Smart Prep & Recovery for Youth Athletes</p>
   </header>
 
   <!-- Navigation Tabs -->
   <nav class="flex justify-center gap-2 p-4 bg-slate-800/80 backdrop-blur sticky top-0 z-10 border-b border-slate-700/50">
-    <button onclick="showTab('prep')" id="btn-prep" class="px-4 py-2 rounded-lg font-semibold bg-emerald-500 text-slate-900 transition">Daily Prep</button>
-    <button onclick="showTab('library')" id="btn-library" class="px-4 py-2 rounded-lg font-semibold bg-slate-700 text-slate-300 hover:bg-slate-600 transition">Recovery Library</button>
-    <button onclick="showTab('qna')" id="btn-qna" class="px-4 py-2 rounded-lg font-semibold bg-slate-700 text-slate-300 hover:bg-slate-600 transition">Pro Q&As</button>
+    <a href="#" onclick="showTab('daily-prep'); return false;" id="btn-daily-prep" class="px-4 py-2 rounded-lg font-semibold bg-emerald-500 text-slate-900 transition">Daily Prep</a>
+    <a href="#recovery-library" onclick="showTab('recovery-library'); return false;" id="btn-recovery-library" class="px-4 py-2 rounded-lg font-semibold bg-slate-700 text-slate-300 hover:bg-slate-600 transition">Recovery Library</a>
+    <a href="#pro-qnas" onclick="showTab('pro-qnas'); return false;" id="btn-pro-qnas" class="px-4 py-2 rounded-lg font-semibold bg-slate-700 text-slate-300 hover:bg-slate-600 transition">Pro Q&As</a>
   </nav>
 
   <!-- Main Content Area -->
   <main class="max-w-2xl mx-auto p-6">
 
-    <!-- TAB 1: DAILY PREP -->
-    <section id="tab-prep" class="space-y-5">
+    <!-- TAB 1: DAILY PREP (HOME PAGE) -->
+    <section id="tab-daily-prep" class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h2 class="text-xl font-bold text-emerald-400">Daily Athlete Checklist</h2>
@@ -43,12 +44,12 @@ HTML
         </select>
       </div>
 
-      <!-- Checklist Container (Populated automatically from your data) -->
+      <!-- Checklist Container -->
       <div id="checklist-container" class="space-y-3"></div>
     </section>
 
     <!-- TAB 2: RECOVERY LIBRARY -->
-    <section id="tab-library" class="hidden space-y-4">
+    <section id="tab-recovery-library" class="hidden space-y-4">
       <h2 class="text-xl font-bold text-emerald-400">Recovery Library</h2>
       <p class="text-slate-400 text-sm">Vetted stretches and mobility drills.</p>
 
@@ -63,7 +64,7 @@ HTML
     </section>
 
     <!-- TAB 3: PRO Q&As -->
-    <section id="tab-qna" class="hidden space-y-4">
+    <section id="tab-pro-qnas" class="hidden space-y-4">
       <h2 class="text-xl font-bold text-emerald-400">Pro Q&As</h2>
       <p class="text-slate-400 text-sm">Real advice from local Certified Athletic Therapists.</p>
 
@@ -77,7 +78,6 @@ HTML
   </main>
 
   <script>
-    // Your Daily Prep data from Google Sheets
     const dailyPrepTasks = [
       {
         task: "Pulse Raiser",
@@ -151,7 +151,6 @@ HTML
       }
     ];
 
-    // Render checklist items based on selected sport
     function filterChecklist() {
       const selectedSport = document.getElementById('sport-filter').value;
       const container = document.getElementById('checklist-container');
@@ -185,27 +184,49 @@ HTML
       });
     }
 
-    // Tab switching logic
-    function showTab(tabName) {
-      document.getElementById('tab-prep').classList.add('hidden');
-      document.getElementById('tab-library').classList.add('hidden');
-      document.getElementById('tab-qna').classList.add('hidden');
-
-      ['prep', 'library', 'qna'].forEach(t => {
+    // Switch tabs AND update the URL cleanly
+    function showTab(tabName, updateUrl = true) {
+      const tabs = ['daily-prep', 'recovery-library', 'pro-qnas'];
+      
+      // Hide all tabs & reset button colors
+      tabs.forEach(t => {
+        document.getElementById('tab-' + t).classList.add('hidden');
         const btn = document.getElementById('btn-' + t);
         btn.classList.remove('bg-emerald-500', 'text-slate-900');
         btn.classList.add('bg-slate-700', 'text-slate-300');
       });
 
+      // Show selected tab & highlight active button
       document.getElementById('tab-' + tabName).classList.remove('hidden');
       const activeBtn = document.getElementById('btn-' + tabName);
       activeBtn.classList.remove('bg-slate-700', 'text-slate-300');
       activeBtn.classList.add('bg-emerald-500', 'text-slate-900');
+
+      // Update the URL bar
+      if (updateUrl) {
+        if (tabName === 'daily-prep') {
+          // Keep the base home URL clean for Daily Prep
+          history.pushState(null, '', window.location.pathname);
+        } else {
+          history.pushState(null, '', '#' + tabName);
+        }
+      }
     }
 
-    // Load checklist on page start
-    filterChecklist();
-  </script>
+    // Load the right tab based on the URL when someone visits or presses Back
+    function syncTabFromUrl() {
+      const hash = window.location.hash.replace('#', '');
+      if (hash === 'recovery-library' || hash === 'pro-qnas') {
+        showTab(hash, false);
+      } else {
+        showTab('daily-prep', false);
+      }
+    }
 
-</body>
-</html>
+    window.addEventListener('hashchange', syncTabFromUrl);
+    window.addEventListener('popstate', syncTabFromUrl);
+
+    // Initialize on page load
+    filterChecklist();
+    syncTabFromUrl();
+  </script>
