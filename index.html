@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kinetix Movement| Youth Athlete Recovery</title>
+  <!-- Tailwind CSS for clean, modern styling without writing complex CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-white font-sans min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-slate-800 border-b border-slate-700 p-6 text-center">
+    <h1 class="text-3xl font-extrabold tracking-tight text-emerald-400">KINETIX</h1>
+    <p class="text-slate-400 text-sm mt-1">Smart Prep & Recovery for Youth Athletes</p>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="flex justify-center gap-2 p-4 bg-slate-800/50 sticky top-0">
+    <button onclick="showTab('prep')" id="btn-prep" class="px-4 py-2 rounded-lg font-semibold bg-emerald-500 text-slate-900">Daily Prep</button>
+    <button onclick="showTab('library')" id="btn-library" class="px-4 py-2 rounded-lg font-semibold bg-slate-700 text-slate-300">Recovery Library</button>
+    <button onclick="showTab('qna')" id="btn-qna" class="px-4 py-2 rounded-lg font-semibold bg-slate-700 text-slate-300">Pro Q&As</button>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="max-w-2xl mx-auto p-6">
+
+    <!-- TAB 1: DAILY PREP -->
+    <section id="tab-prep" class="space-y-4">
+      <h2 class="text-xl font-bold text-emerald-400">Daily Athlete Checklist</h2>
+      <p class="text-slate-400 text-sm">Check off your habits to stay game-ready and injury-free.</p>
+      
+      <div class="space-y-3 bg-slate-800 p-5 rounded-xl border border-slate-700">
+        <label class="flex items-center space-x-3 cursor-pointer">
+          <input type="checkbox" class="w-5 h-5 accent-emerald-500">
+          <span>10-minute dynamic warm-up before practice</span>
+        </label>
+        <label class="flex items-center space-x-3 cursor-pointer">
+          <input type="checkbox" class="w-5 h-5 accent-emerald-500">
+          <span>Drank at least 2L of water today</span>
+        </label>
+        <label class="flex items-center space-x-3 cursor-pointer">
+          <input type="checkbox" class="w-5 h-5 accent-emerald-500">
+          <span>Post-game static stretching & cooldown</span>
+        </label>
+        <label class="flex items-center space-x-3 cursor-pointer">
+          <input type="checkbox" class="w-5 h-5 accent-emerald-500">
+          <span>8+ hours of sleep scheduled tonight</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- TAB 2: RECOVERY LIBRARY -->
+    <section id="tab-library" class="hidden space-y-4">
+      <h2 class="text-xl font-bold text-emerald-400">Recovery Library</h2>
+      <p class="text-slate-400 text-sm">Vetted stretches and mobility drills.</p>
+
+      <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-2">
+        <div class="flex gap-2 text-xs font-bold uppercase">
+          <span class="bg-blue-500/20 text-blue-300 px-2 py-1 rounded">Basketball</span>
+          <span class="bg-purple-500/20 text-purple-300 px-2 py-1 rounded">Ankles</span>
+        </div>
+        <h3 class="text-lg font-bold">Ankle Mobility Wall Drills</h3>
+        <p class="text-slate-300 text-sm">Improves dorsiflexion to help prevent rolled ankles during jump landings.</p>
+      </div>
+    </section>
+
+    <!-- TAB 3: PRO Q&As -->
+    <section id="tab-qna" class="hidden space-y-4">
+      <h2 class="text-xl font-bold text-emerald-400">Pro Q&As</h2>
+      <p class="text-slate-400 text-sm">Real advice from local Certified Athletic Therapists.</p>
+
+      <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-2">
+        <h3 class="text-lg font-bold">"Should I ice a sore muscle right after a game?"</h3>
+        <p class="text-emerald-400 text-xs font-semibold">Answered by: Local Sports Physiotherapist</p>
+        <p class="text-slate-300 text-sm">Short answer: Not always! Active recovery, light movement, and proper nutrition often help tissue heal faster than freezing it immediately.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Simple JavaScript to switch between tabs -->
+  <script>
+    function showTab(tabName) {
+      // Hide all tabs
+      document.getElementById('tab-prep').classList.add('hidden');
+      document.getElementById('tab-library').classList.add('hidden');
+      document.getElementById('tab-qna').classList.add('hidden');
+
+      // Reset all button colors
+      ['prep', 'library', 'qna'].forEach(t => {
+        const btn = document.getElementById('btn-' + t);
+        btn.classList.remove('bg-emerald-500', 'text-slate-900');
+        btn.classList.add('bg-slate-700', 'text-slate-300');
+      });
+
+      // Show the selected tab & highlight its button
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+      const activeBtn = document.getElementById('btn-' + tabName);
+      activeBtn.classList.remove('bg-slate-700', 'text-slate-300');
+      activeBtn.classList.add('bg-emerald-500', 'text-slate-900');
+    }
+  </script>
+
+</body>
+</html>
