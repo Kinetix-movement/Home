@@ -17,10 +17,11 @@
   </header>
 
   <!-- Navigation Tabs -->
-  <nav class="flex justify-center gap-2 p-4 bg-slate-800/80 backdrop-blur sticky top-0 z-10 border-b border-slate-700/50">
+  <nav class="flex flex-wrap justify-center gap-2 p-4 bg-slate-800/80 backdrop-blur sticky top-0 z-10 border-b border-slate-700/50">
     <a href="#" onclick="showTab('daily-prep'); return false;" id="btn-daily-prep" class="px-4 py-2 rounded-lg font-semibold bg-emerald-500 text-slate-900 transition">Daily Prep</a>
     <a href="#recovery-library" onclick="showTab('recovery-library'); return false;" id="btn-recovery-library" class="px-4 py-2 rounded-lg font-semibold bg-slate-700 text-slate-300 hover:bg-slate-600 transition">Recovery Library</a>
     <a href="#pro-qnas" onclick="showTab('pro-qnas'); return false;" id="btn-pro-qnas" class="px-4 py-2 rounded-lg font-semibold bg-slate-700 text-slate-300 hover:bg-slate-600 transition">Pro Q&As</a>
+    <a href="#about-me" onclick="showTab('about-me'); return false;" id="btn-about-me" class="px-4 py-2 rounded-lg font-semibold bg-slate-700 text-slate-300 hover:bg-slate-600 transition">About Me</a>
   </nav>
 
   <!-- Main Content Area -->
@@ -51,7 +52,7 @@
     <!-- TAB 2: RECOVERY LIBRARY -->
     <section id="tab-recovery-library" class="hidden space-y-4">
       <h2 class="text-xl font-bold text-emerald-400">Recovery Library</h2>
-      <p class="text-slate-400 text-sm">Recovery advice and exercises backed by credible research and interviews with professionals!.</p>
+      <p class="text-slate-400 text-sm">Vetted stretches and mobility drills.</p>
 
       <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-2">
         <div class="flex gap-2 text-xs font-bold uppercase">
@@ -66,7 +67,7 @@
     <!-- TAB 3: PRO Q&As -->
     <section id="tab-pro-qnas" class="hidden space-y-4">
       <h2 class="text-xl font-bold text-emerald-400">Pro Q&As</h2>
-      <p class="text-slate-400 text-sm">Real advice from local Certified Athletic Therapists, Sports Physiotherapists, Sports Psychologists, and Coaches!.</p>
+      <p class="text-slate-400 text-sm">Real advice from local Certified Athletic Therapists.</p>
 
       <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-2">
         <h3 class="text-lg font-bold">"Should I ice a sore muscle right after a game?"</h3>
@@ -74,40 +75,45 @@
         <p class="text-slate-300 text-sm">Short answer: Not always! Active recovery, light movement, and proper nutrition often help tissue heal faster than freezing it immediately.</p>
       </div>
     </section>
-<!-- TAB 4: ABOUT ME -->
-<section id= "tab about me" class="hidden space-y-5">
-  <div> 
-    <h2 class="text-xl font-bold text-emerald-400">About Kinetix Movement</h2> 
-    <p class="text-slate-300 text-sm">The story behind this project. Kinetix Movement is youth-led project that helps student athletesbecome the best version of themselves through checklist for practices and games, recovery libraries tailored to certain injuries (which are back by credible research and sources), and professional advice from physiotherapists, coaches, athletic therapists, and more!</p>
-  <!-- Creator Bio Card -->
-    <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-3">
-      <div class="flex items-center justify-between flex-wrap gap-2">
-        <h3 class="text-lg font-bold text-white">Hi, I'm Arshia</h3> 
-        <span class="text-xs font-semibold bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full">Student Creator & Athlete</span> 
+
+    <!-- TAB 4: ABOUT ME -->
+    <section id="tab-about-me" class="hidden space-y-5">
+      <div>
+        <h2 class="text-xl font-bold text-emerald-400">About Kinetix Movement</h2>
+        <p class="text-slate-400 text-sm">The story and mission behind this project.</p>
       </div>
-      <p class="text-slate-300 text-sm leading-relaxed">
-        I'm a high school student and athlete based in Calgary, Canada. Like many youth athletes worldwide, I felt as though I wasn't warming up or recovering from injuries properly due to a time constrict and pressure that comes with athletics, and the lack of professional sports medicine staff present at schools.
-      </p>
-      <p class="text-slate-300 text-sm leading-relaxed">
-        This is why I created <strong> Kinetix Movement.</strong> Kinetix Movement is an easy, research-backed guide for prep before and after games/practices and recovery routines that are accessible to all youth athletes to use during their athletic season.
-      </p> 
-    </div>
-<!-- My Roles & Research Approach Card -->
-    <div class="bg-slate800 p-5 rounded-xl border border-slate-700 space-y-2">
-      <h3 class="text-base font-bold text-emerald-400">How Content is Curated</h3> 
-      <p class="text-slate-300 text-sm leading-relaxed">
-        As someone who researches while still in high school (compared to a medical professional), I never guess or invent recovery plans or prep routines. Every routine in this webapp is curated from thorough research from trusted and certified sports medicine boards, and from interviews with healthcare and sports professionals.
-      </p> 
-    </div>
-<!-- Safety and Medical Disclaimer Card -->
-    <div class="bg-amber-500/10 border border-amber-500/30 p-4 rounded-xl space-y-1
-      <h4 class="text-sm font-bold text-amber-300">Important Safety Notes</h4>
-      <p class="text-slate-300 text-xs leading-relaxed">
-        Kinetix Movement is an educational resource created for general athletic preparation and recovery. It is not a substitute for professional medical advice, diagnosis, and treatment. Always stop exercise if you feel sharp pain and consult a licensed physician, physiotherapist, or Certfifed Athletic Therapist for injuries. 
-      </p>
-    </div>
-</section>
-        
+
+      <!-- Creator Bio Card -->
+      <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-lg font-bold text-white">Hi, I'm Arshia</h3>
+          <span class="text-xs font-semibold bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full">Student Creator & Athlete</span>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          I'm a high school student and athlete based in Calgary, Canada. Like a lot of youth athletes, I noticed that most school teams rush through warm-ups or skip recovery completely—mostly because we don't have full-time sports medicine staff on the sidelines.
+        </p>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          I built <strong>Kinetix Movement</strong> to make simple, evidence-backed prep and recovery routines free and easy and accessible for any student-athlete to follow before and after practices or games.
+        </p>
+      </div>
+
+      <!-- My Role & Research Approach Card -->
+      <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 space-y-2">
+        <h3 class="text-base font-bold text-emerald-400">How Content Is Curated</h3>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          As a high school researcher rather than a medical professional, I never guess or invent exercises. Every routine in the Daily Prep checklist and Recovery Library is researched from established sports medicine guidelines and paired with demos from licensed physiotherapists and Certified Athletic Therapists.
+        </p>
+      </div>
+
+      <!-- Safety & Medical Disclaimer Card -->
+      <div class="bg-amber-500/10 border border-amber-500/30 p-4 rounded-xl space-y-1">
+        <h4 class="text-sm font-bold text-amber-300">Important Safety Note</h4>
+        <p class="text-slate-300 text-xs leading-relaxed">
+          Kinetix Movement is an educational resource created for general athletic preparation and recovery. It is not a substitute for professional medical advice, diagnosis, or treatment. Always stop an exercise if you feel sharp pain and consult a licensed physician, physiotherapist, or Certified Athletic Therapist for injuries.
+        </p>
+      </div>
+    </section>
+
   </main>
 
   <script>
@@ -219,7 +225,7 @@
 
     // Switch tabs AND update the URL cleanly
     function showTab(tabName, updateUrl = true) {
-      const tabs = ['daily-prep', 'recovery-library', 'pro-qnas'];
+      const tabs = ['daily-prep', 'recovery-library', 'pro-qnas', 'about-me'];
       
       // Hide all tabs & reset button colors
       tabs.forEach(t => {
@@ -238,7 +244,6 @@
       // Update the URL bar
       if (updateUrl) {
         if (tabName === 'daily-prep') {
-          // Keep the base home URL clean for Daily Prep
           history.pushState(null, '', window.location.pathname);
         } else {
           history.pushState(null, '', '#' + tabName);
@@ -249,7 +254,7 @@
     // Load the right tab based on the URL when someone visits or presses Back
     function syncTabFromUrl() {
       const hash = window.location.hash.replace('#', '');
-      if (hash === 'recovery-library' || hash === 'pro-qnas') {
+      if (hash === 'recovery-library' || hash === 'pro-qnas' || hash === 'about-me') {
         showTab(hash, false);
       } else {
         showTab('daily-prep', false);
@@ -263,3 +268,6 @@
     filterChecklist();
     syncTabFromUrl();
   </script>
+
+</body>
+</html>
